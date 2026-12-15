@@ -1,9 +1,11 @@
 plugins {
     id 'com.android.application'
+    id 'org.jetbrains.kotlin.plugin.compose'
 }
 
 android {
-    compileSdk 31
+    namespace 'com.example.vcam'
+    compileSdk 36
 
     defaultConfig {
         applicationId "com.example.vcam"
@@ -11,8 +13,7 @@ android {
         targetSdk 26
         versionCode 28
         versionName "4.4"
-
-        testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
@@ -21,14 +22,38 @@ android {
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
+
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        compose true
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
     }
 }
 
 dependencies {
     compileOnly 'de.robv.android.xposed:api:82'
-    compileOnly 'de.robv.android.xposed:api:82:sources'
 
+    implementation 'androidx.core:core-ktx:1.16.0'
+    implementation 'androidx.activity:activity-compose:1.8.2'
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.9.4'
+
+    implementation 'androidx.compose.ui:ui:1.13.0'
+    implementation 'androidx.compose.foundation:foundation:1.13.0'
+    implementation 'androidx.compose.runtime:runtime:1.13.0'
+    implementation 'androidx.compose.material3:material3:1.4.0'
+
+    // Miuix (Compose Multiplatform) UI
+    def miuixVersion = '0.9.5-rc06'
+    implementation "top.yukonga.miuix.kmp:miuix-ui:$miuixVersion"
+    implementation "top.yukonga.miuix.kmp:miuix-preference:$miuixVersion"
+    implementation "top.yukonga.miuix.kmp:miuix-icons-symbol:$miuixVersion"
 }
