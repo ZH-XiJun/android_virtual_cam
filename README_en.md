@@ -8,7 +8,7 @@ A virtual camera based on Xposed
 
 ## Supported platform
 
-- Android 5.0+
+- Android 7.0+
 
 ## Usage
 
